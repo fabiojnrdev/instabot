@@ -34,3 +34,28 @@ ENABLE_LIKES   = os.getenv("ENABLE_LIKES",   "true").lower() == "true"
 ENABLE_FOLLOWS = os.getenv("ENABLE_FOLLOWS", "true").lower() == "true"
 ENABLE_COMMENTS= os.getenv("ENABLE_COMMENTS","true").lower() == "true"
 ENABLE_UNFOLLOW= os.getenv("ENABLE_UNFOLLOW","false").lower() == "true"
+
+# --- Comentários pré-definidos
+
+COMMENT_TEMPLATES = [
+    "Que foto incrível! 🔥",
+    "Amei demais! 😍",
+    "Conteúdo perfeito! 👏",
+    "Muito lindo isso! ✨",
+    "Sensacional! 🙌",
+    "Que talento! 💯",
+    "Perfeito! Continue assim 🚀",
+]
+
+# ── Logging ──────────────────────────────────────────────────────────────────
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+    handlers=[
+        logging.FileHandler("bot.log", encoding="utf-8"),
+        logging.StreamHandler(),
+    ],
+)
+log = logging.getLogger("InstagramBot")
+ 
+ 
